@@ -1,0 +1,25 @@
+# Builds only the Raspberry Pi 4 images, with the battery branch of openmanetd.
+name: "PiSugar battery firmware"
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - pisugar-battery
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pisugar-battery
+  cancel-in-progress: true
+
+jobs:
+  build-ekh-bcm2711:
+    name: Build ekh-bcm2711
+    uses: ./.github/workflows/build-firmware.yml
+    with:
+      board: ekh-bcm2711
+      target: bcm27xx
+      subtarget: bcm2711
+      description: "Raspberry Pi 4, CM4 with PiSugar battery support"
